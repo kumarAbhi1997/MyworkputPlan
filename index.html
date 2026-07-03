@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Gym Workout Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== HOME SCREEN ===================== -->
+<section id="screen-home" class="screen active">
+  <div class="home-wrap">
+    <header class="home-header">
+      <div class="plate-mark" aria-hidden="true">
+        <div class="plate-mark__ring"></div>
+        <div class="plate-mark__ring plate-mark__ring--inner"></div>
+      </div>
+      <h1 class="home-title">My Gym<span>Workout Planner</span></h1>
+      <p class="home-sub">Pick a day. Load the bar. Get it done.</p>
+    </header>
+
+    <div id="day-grid" class="day-grid"><!-- day cards injected by JS --></div>
+  </div>
+</section>
+
+<!-- ===================== DAY SCREEN ===================== -->
+<section id="screen-day" class="screen">
+  <div class="topbar">
+    <button class="nav-btn" data-action="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3.2 3 10.6V21h6v-6h6v6h6V10.6L12 3.2Z" fill="currentColor"/></svg>
+      <span>Home</span>
+    </button>
+    <div class="topbar-title" id="day-screen-title">Day</div>
+    <div class="topbar-spacer"></div>
+  </div>
+
+  <div class="day-content">
+    <div class="progress-card">
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 120 120" width="88" height="88">
+          <circle class="progress-ring__bg" cx="60" cy="60" r="52"></circle>
+          <circle class="progress-ring__fg" id="progress-ring-fg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="progress-ring__label" id="progress-ring-label">0%</div>
+      </div>
+      <div class="progress-card__text">
+        <div class="progress-card__title" id="day-muscle-title">—</div>
+        <div class="progress-card__count" id="progress-count-text">Completed: 0 / 0</div>
+        <button class="reset-btn" id="reset-day-btn">Reset day</button>
+      </div>
+    </div>
+
+    <div id="exercise-list" class="exercise-list"><!-- exercise cards injected by JS --></div>
+  </div>
+</section>
+
+<!-- ===================== EXERCISE DETAIL MODAL ===================== -->
+<div id="exercise-modal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="topbar topbar--modal">
+      <button class="nav-btn" data-action="home" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3.2 3 10.6V21h6v-6h6v6h6V10.6L12 3.2Z" fill="currentColor"/></svg>
+        <span>Home</span>
+      </button>
+      <div class="topbar-title">Exercise</div>
+      <button class="nav-btn" data-action="close-modal" aria-label="Back">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15.5 4 6 12l9.5 8 1.5-1.5L9 12l8-6.5L15.5 4Z" fill="currentColor"/></svg>
+        <span>Back</span>
+      </button>
+    </div>
+
+    <div class="modal-scroll">
+      <div class="media-placeholder" id="modal-image">
+        <svg viewBox="0 0 24 24" width="36" height="36"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v10h14V7H5Zm2 8 3.5-4.5 2.5 3 3-4L19 15H7Z" fill="currentColor"/></svg>
+        <span>Image placeholder</span>
+        <small id="modal-image-path">images/exercise.jpg</small>
+      </div>
+
+      <div class="media-placeholder media-placeholder--video" id="modal-video">
+        <svg viewBox="0 0 24 24" width="36" height="36"><path d="M4 5h13a2 2 0 0 1 2 2v1.5l3.5-2v11l-3.5-2V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" fill="currentColor"/></svg>
+        <span>Video placeholder</span>
+        <small id="modal-video-path">videos/exercise.mp4</small>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-header-row">
+          <h2 id="modal-name">Exercise Name</h2>
+          <label class="check-pill" id="modal-check-wrap">
+            <input type="checkbox" id="modal-checkbox">
+            <span>Mark complete</span>
+          </label>
+        </div>
+        <div class="tag-row">
+          <span class="tag" id="modal-muscle">Muscle Group</span>
+          <span class="tag tag--gold" id="modal-rest">Rest 60–90s</span>
+        </div>
+
+        <div class="detail-block">
+          <h3>Sets &amp; Reps</h3>
+          <div class="sets-grid" id="modal-sets"></div>
+        </div>
+
+        <div class="detail-block">
+          <h3>Instructions</h3>
+          <ol id="modal-instructions" class="detail-list"></ol>
+        </div>
+
+        <div class="detail-block">
+          <h3>Tips</h3>
+          <ul id="modal-tips" class="detail-list detail-list--tips"></ul>
+        </div>
+
+        <div class="detail-block">
+          <h3>Precautions</h3>
+          <ul id="modal-precautions" class="detail-list detail-list--warn"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
